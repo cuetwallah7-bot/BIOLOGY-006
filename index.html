@@ -1,0 +1,826 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <title>CUET UG Biology Mock 6 · Hard</title>
+  <!-- Google Fonts & Icons -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <!-- Libraries -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js">
+  </script>
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11">
+  </script>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+    html {
+      scroll-behavior: smooth;
+    }
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: linear-gradient(-45deg, #f0fdf4, #e0f2fe, #ede9fe, #fef9c3);
+      background-size: 400% 400%;
+      animation: gradientBG 12s ease infinite;
+      color: #0f172a;
+      overflow-x: hidden;
+      transition: background 0.2s, color 0.2s;
+      opacity: 0;
+      animation: pageFadeIn 0.5s ease-out forwards;
+    }
+    @keyframes gradientBG {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+    @keyframes pageFadeIn {
+      0% { opacity: 0; transform: translateY(6px); }
+      100% { opacity: 1; transform: translateY(0); }
+    }
+    body.dark {
+      background: #020617;
+      color: #e2e8f0;
+    }
+    body.dark .card-modern {
+      background: rgba(30, 41, 59, 0.85);
+      backdrop-filter: blur(16px);
+      border-color: rgba(51, 65, 85, 0.6);
+    }
+    body.dark .card-header {
+      background: transparent;
+      border-bottom-color: #334155;
+      color: #f1f5f9;
+    }
+    body.dark .option-item {
+      background: #0f172a;
+      border-color: #334155;
+      color: #e2e8f0;
+    }
+    body.dark .option-item.active-opt {
+      background: linear-gradient(135deg, #065f46, #047857);
+      color: white;
+    }
+    body.dark .q-text {
+      background: #1e293b;
+      border-left-color: #10b981;
+      color: #f8fafc;
+    }
+    body.dark .pal-num {
+      background: #334155;
+      color: #f1f5f9;
+    }
+    body.dark .analysis-box {
+      background: #0f172a;
+    }
+    body.dark .correct-opt {
+      background: #064e3b !important;
+      border-color: #10b981 !important;
+      color: #ccf0e6;
+    }
+    body.dark .wrong-opt {
+      background: #7f1a1a !important;
+      border-color: #f87171 !important;
+      color: #ffe0e0;
+    }
+    body.dark .notice-banner {
+      background: #2d1f00;
+      color: #ffedd5;
+      border-left-color: #10b981;
+    }
+    :root {
+      --nta-primary: #065f46;
+      --nta-accent: #059669;
+      --nta-success: #10b981;
+      --nta-danger: #ef4444;
+      --nta-gold: #fbbf24;
+    }
+    .card-modern {
+      background: rgba(255, 255, 255, 0.7);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-radius: 28px;
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+      margin-bottom: 20px;
+      transition: all 0.25s ease;
+      overflow: hidden;
+    }
+    .card-modern:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.12);
+    }
+    .card-header {
+      padding: 18px 20px;
+      background: transparent;
+      border-bottom: 1px solid #eef2ff;
+      font-weight: 700;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .loading-overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(15, 23, 42, 0.96);
+      backdrop-filter: blur(12px);
+      z-index: 2000;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+    .loader-spinner {
+      width: 56px;
+      height: 56px;
+      border: 4px solid rgba(255, 255, 255, 0.2);
+      border-top: 4px solid var(--nta-accent);
+      border-radius: 50%;
+      animation: spin 0.8s linear infinite;
+    }
+    @keyframes spin {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+    .app-header {
+      background: linear-gradient(135deg, #064e3b 0%, #047857 100%);
+      padding: 12px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    }
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .logo i {
+      font-size: 1.8rem;
+      color: #facc15;
+    }
+    .logo h2 {
+      font-size: 1rem;
+      color: white;
+      font-weight: 700;
+    }
+    .badge-user {
+      background: #022c22;
+      padding: 6px 14px;
+      border-radius: 40px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: white;
+    }
+    .version-tag {
+      font-size: 0.7rem;
+      background: #022c22;
+      border-radius: 20px;
+      padding: 2px 10px;
+      color: #facc15;
+      margin-left: 8px;
+    }
+    .moving-headline {
+      background: #facc15;
+      color: #0f172a;
+      font-weight: 600;
+      padding: 8px 16px;
+      border-radius: 30px;
+      margin: 8px 0;
+      text-align: center;
+      font-size: 0.85rem;
+      white-space: nowrap;
+      overflow: hidden;
+      animation: moveHeadline 12s linear infinite;
+    }
+    @keyframes moveHeadline {
+      0% { transform: translateX(100%); }
+      100% { transform: translateX(-100%); }
+    }
+    .container {
+      max-width: 700px;
+      margin: 0 auto;
+      padding: 16px;
+    }
+    .welcome-hero {
+      text-align: center;
+      padding: 28px 20px;
+    }
+    .welcome-hero i {
+      font-size: 4rem;
+      color: var(--nta-primary);
+      background: #d1fae5;
+      padding: 20px;
+      border-radius: 60px;
+      animation: pulse 2s infinite;
+    }
+    @keyframes pulse {
+      0% { box-shadow: 0 0 0 0 rgba(6, 95, 70, 0.2); }
+      70% { box-shadow: 0 0 0 12px rgba(6, 95, 70, 0); }
+      100% { box-shadow: 0 0 0 0; }
+    }
+    .input-group {
+      background: #f1f5f9;
+      border-radius: 60px;
+      padding: 4px 18px;
+      display: flex;
+      align-items: center;
+      margin: 20px 0;
+      border: 1px solid #e2e8f0;
+    }
+    .input-group input {
+      border: none;
+      background: transparent;
+      padding: 14px 12px;
+      font-size: 1rem;
+      flex: 1;
+      outline: none;
+      font-weight: 500;
+    }
+    .btn-block {
+      width: 100%;
+      padding: 15px;
+      border-radius: 50px;
+      font-weight: 700;
+      font-size: 1rem;
+      border: none;
+      cursor: pointer;
+      background: linear-gradient(135deg, #064e3b, #047857);
+      color: white;
+      transition: all 0.2s ease;
+    }
+    .btn-block:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 20px rgba(4, 120, 87, 0.3);
+    }
+    .btn-block:active {
+      transform: scale(0.96);
+    }
+    .btn-outline {
+      background: white;
+      border: 1.5px solid #cbd5e1;
+      color: #1e293b;
+    }
+    body.dark .btn-outline {
+      background: #1e293b;
+      border-color: #475569;
+      color: #f1f5f9;
+    }
+    .flex-btns {
+      display: flex;
+      gap: 12px;
+      margin-top: 12px;
+      flex-wrap: wrap;
+    }
+    .flex-btns button {
+      flex: 1;
+      margin-top: 0;
+    }
+    .question-panel {
+      padding: 20px;
+    }
+    .q-text {
+      font-size: 1.1rem;
+      font-weight: 500;
+      line-height: 1.6;
+      background: linear-gradient(135deg, #ecfdf5, #f0fdf4);
+      padding: 20px;
+      border-radius: 24px;
+      margin: 16px 0;
+      border-left: 6px solid #10b981;
+      box-shadow: inset 0 0 10px rgba(0, 0, 0, 0.05);
+      white-space: pre-wrap;
+    }
+    .chapter-tag {
+      display: inline-block;
+      background: #047857;
+      color: white;
+      padding: 4px 14px;
+      border-radius: 40px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      margin-bottom: 8px;
+    }
+    .lang-btn-group {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+    .lang-btn-sm {
+      padding: 6px 16px;
+      border-radius: 30px;
+      border: none;
+      background: #e2e8f0;
+      font-weight: 600;
+      font-size: 0.8rem;
+      cursor: pointer;
+    }
+    .lang-btn-sm.active-lang {
+      background: var(--nta-primary);
+      color: white;
+    }
+    .option-item {
+      background: #ffffff;
+      border-radius: 18px;
+      padding: 14px 18px;
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      border: 1px solid #e2e8f0;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .option-item:hover {
+      transform: scale(1.02);
+      border-color: #047857;
+    }
+    .option-item.active-opt {
+      background: linear-gradient(135deg, #064e3b, #047857);
+      color: white;
+      transform: scale(1.03);
+    }
+    .correct-opt {
+      background: #d1fae5 !important;
+      border: 2px solid #10b981 !important;
+      cursor: default;
+    }
+    .wrong-opt {
+      background: #fee2e2 !important;
+      border: 2px solid #ef4444 !important;
+      cursor: default;
+    }
+    .opt-letter {
+      font-weight: 800;
+      background: white;
+      width: 40px;
+      height: 40px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 14px;
+    }
+    .action-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 20px;
+      margin-bottom: 12px;
+    }
+    .action-btn {
+      flex: 1;
+      padding: 14px 8px;
+      border-radius: 50px;
+      background: #f1f5f9;
+      border: none;
+      font-weight: 600;
+      font-size: 0.85rem;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+    .primary-btn {
+      background: var(--nta-primary);
+      color: white;
+    }
+    .timer-circle {
+      background: radial-gradient(circle at center, #111827, #000);
+      border: 2px solid #facc15;
+      padding: 10px 20px;
+      border-radius: 50px;
+      font-family: monospace;
+      font-size: 1.4rem;
+      font-weight: 800;
+      color: #facc15;
+      box-shadow: 0 0 15px rgba(250, 204, 21, 0.5);
+    }
+    .palette-grid {
+      display: grid;
+      grid-template-columns: repeat(10, 1fr);
+      gap: 8px;
+      padding: 16px;
+    }
+    .pal-num {
+      background: #f1f5f9;
+      border-radius: 12px;
+      aspect-ratio: 1/1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 0.75rem;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .pal-num:hover {
+      transform: scale(1.1);
+    }
+    .pal-answered {
+      background: linear-gradient(135deg, #10b981, #059669);
+      color: white;
+    }
+    .pal-marked {
+      background: linear-gradient(135deg, #f59e0b, #d97706);
+      color: white;
+    }
+    .pal-visited {
+      background: #64748b;
+      color: white;
+    }
+    .pal-current {
+      border: 3px solid var(--nta-primary);
+      background: #e0e7ff;
+      transform: scale(1.02);
+    }
+    .pal-wrong-review {
+      background: #ef4444 !important;
+      color: white !important;
+    }
+    .hidden {
+      display: none !important;
+    }
+    .legend {
+      display: flex;
+      justify-content: space-evenly;
+      padding: 12px;
+      border-top: 1px solid #eef2ff;
+      font-size: 0.7rem;
+      flex-wrap: wrap;
+    }
+    .legend-color {
+      width: 14px;
+      height: 14px;
+      border-radius: 4px;
+      display: inline-block;
+    }
+    .analysis-box {
+      background: #eef2ff;
+      border-radius: 24px;
+      padding: 12px;
+      margin: 12px;
+    }
+    .dark-toggle {
+      background: rgba(255, 255, 255, 0.15);
+      border: none;
+      color: white;
+      padding: 8px 12px;
+      border-radius: 40px;
+      font-size: 0.9rem;
+      cursor: pointer;
+      font-weight: 600;
+    }
+    .notice-banner {
+      background: #d1fae5;
+      border-left: 6px solid #10b981;
+      padding: 12px 16px;
+      border-radius: 20px;
+      margin: 12px 0;
+      font-weight: 500;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 0.85rem;
+    }
+    #floatingNav {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      display: flex;
+      gap: 10px;
+      z-index: 999;
+    }
+    #floatingNav button {
+      width: 50px;
+      height: 50px;
+      border-radius: 50%;
+      border: none;
+      background: #064e3b;
+      color: white;
+      font-size: 1.2rem;
+      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+      cursor: pointer;
+      transition: transform 0.2s;
+    }
+    #floatingNav button:active {
+      transform: scale(0.9);
+    }
+    .result-highlight {
+      font-size: 2rem;
+      font-weight: 800;
+      color: #10b981;
+      text-shadow: 0 0 10px rgba(16, 185, 129, 0.5);
+    }
+    body.dark .lang-btn-sm {
+      background: #334155;
+      color: #e2e8f0;
+    }
+    body.dark .lang-btn-sm.active-lang {
+      background: var(--nta-primary);
+      color: white;
+    }
+    @media (max-width: 480px) {
+      .timer-circle { font-size: 1.2rem; padding: 6px 14px; }
+      .q-text { font-size: 1rem; }
+      .btn-block { padding: 14px; }
+      .card-header { flex-direction: column; align-items: stretch; }
+      #floatingNav button { width: 45px; height: 45px; }
+      .palette-grid { grid-template-columns: repeat(8, 1fr); }
+    }
+    @media (min-width: 769px) {
+      .container {
+        max-width: 800px;
+        padding: 24px;
+      }
+      .question-panel {
+        padding: 24px;
+      }
+      .q-text {
+        font-size: 1.2rem;
+      }
+      .option-item {
+        padding: 16px 24px;
+      }
+      .action-row button {
+        font-size: 0.9rem;
+      }
+    }
+  </style>
+</head>
+<body>
+<div id="loadingOverlay" class="loading-overlay hidden">
+  <div class="loader-spinner"></div>
+  <div id="loadingMessage" style="color:white; margin-top:20px;">Loading...</div>
+</div>
+
+<div class="app-header">
+  <div class="logo"><i class="fas fa-dna"></i><h2>CUET UG Biology 2026 <span class="version-tag"><i class="fas fa-bolt"></i> Mock 6</span></h2></div>
+  <div style="display: flex; align-items: center; gap: 10px;">
+    <button id="darkModeToggle" class="dark-toggle"><i class="fas fa-moon"></i></button>
+    <div class="badge-user" id="headerNameDisplay"><i class="fas fa-id-card"></i> Candidate</div>
+  </div>
+</div>
+
+<div class="container">
+  <div class="moving-headline">
+    ⚡ उच्च स्तरीय जीवविज्ञान · 40 प्रश्न | +5 / -1 | 45 मिनट · आनुवंशिकी, जैव प्रौद्योगिकी, पारिस्थितिकी ⚡
+  </div>
+
+  <div id="welcomePanel" class="card-modern">
+    <div class="welcome-hero">
+      <i class="fas fa-microscope"></i>
+      <h2 style="margin: 16px 0;">CUET UG Biology Mock 6<br>Hard Level (Latest Pattern)</h2>
+      <p style="color:#475569;">⚡ 40 प्रश्न | +5 / -1 | 45 मिनट | Genetics · Biotechnology · Ecology</p>
+      <div class="notice-banner">
+        <i class="fas fa-info-circle" style="font-size:1.2rem;"></i>
+        <span>⚠️ CUET पैटर्न आधारित। Join <a href="https://t.me/MOCK_2026" target="_blank" style="color:#064e3b; font-weight:700;">@MOCK_2026</a> अपडेट के लिए।</span>
+      </div>
+      <div class="notice-banner" style="background:#fff7ed; border-left-color:#f97316;">
+        <i class="fas fa-star" style="color:#f97316;"></i>
+        <span>🚀 और मॉक टेस्ट के लिए विजिट करें: <a href="https://cuetwallah7-bot.github.io/Mock_Test_APK/" target="_blank" style="color:#c2410c; font-weight:700;">Mock Test APK</a></span>
+      </div>
+      <div class="input-group"><i class="fas fa-user-pen"></i><input type="text" id="candidateNameField" placeholder="Enter Roll No. / Name" autocomplete="off"></div>
+      <button id="proceedToInstBtn" class="btn-block"><i class="fas fa-arrow-right"></i> Start Exam</button>
+      <div class="flex-btns">
+        <button id="viewLiveLeaderboardBtn" class="btn-block btn-outline"><i class="fas fa-trophy"></i> Leaderboard</button>
+        <button id="quickStatsBtn" class="btn-block btn-outline"><i class="fas fa-chart-line"></i> My Stats</button>
+      </div>
+      <div id="resumeSection" class="hidden" style="margin-top: 16px;">
+        <button id="resumeMockBtn" class="btn-block" style="background:#d97706;"><i class="fas fa-play-circle"></i> Resume Exam</button>
+      </div>
+      <div style="margin-top: 16px; font-size: 0.8rem; color: #475569;">
+        <i class="fas fa-heart" style="color: #ef4444;"></i> Support us: 
+        <a href="#" id="supportUpiLink" style="font-weight: 700; color: #064e3b;">UPI: testmaster@nyes</a>
+      </div>
+    </div>
+  </div>
+
+  <div id="instructionsPanel" class="card-modern hidden">
+    <div class="card-header"><i class="fas fa-circle-info"></i> परीक्षा निर्देश (Biology Hard 2026)</div>
+    <div style="padding: 20px;">
+      <ul style="margin-left: 20px; line-height: 1.8;">
+        <li><i class="fas fa-check-circle" style="color:#10b981;"></i> कुल 40 प्रश्न। सभी का प्रयास करें।</li>
+        <li><i class="fas fa-ban"></i> गलत उत्तर: -1, सही: +5 अंक।</li>
+        <li><i class="fas fa-lightbulb"></i> हर प्रश्न के लिए संकेत और व्याख्या।</li>
+        <li><i class="fas fa-stopwatch"></i> सख्त 45 मिनट का समय · ऑटो-सबमिट।</li>
+        <li><i class="fas fa-chart-simple"></i> रिपोर्ट, लीडरबोर्ड, उत्तर समीक्षा।</li>
+        <li><i class="fas fa-language"></i> Bilingual: हिंदी & English उपलब्ध।</li>
+      </ul>
+      <div class="action-row" style="margin-top: 24px;">
+        <button id="confirmStartExam" class="action-btn primary-btn">मैं सहमत हूँ और शुरू करें</button>
+        <button id="backToWelcomeBtn" class="action-btn">रद्द करें</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="testPanel" class="hidden">
+    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px;">
+      <span style="background:white; padding: 8px 16px; border-radius: 60px; font-weight:600;"><i class="fas fa-list"></i> Q <span id="currentQno">1</span>/40</span>
+      <div class="timer-circle" id="liveTimer">45:00</div>
+      <span style="background:#fef3c7; padding: 8px 16px; border-radius: 60px; font-weight:600;"><span id="attemptedCountBadge">0</span>/40</span>
+    </div>
+    <div class="card-modern">
+      <div class="card-header">
+        <span><i class="fas fa-microscope"></i> <span id="sectionLabel">Section</span></span>
+        <div class="lang-btn-group">
+          <button id="langHiBtn" class="lang-btn-sm active-lang">हिंदी</button>
+          <button id="langEnBtn" class="lang-btn-sm">English</button>
+        </div>
+        <span><span id="difficultyBadge" style="background:#fef3c7; padding:4px 12px; border-radius:40px; font-size:0.7rem;">⚡ Hard</span></span>
+      </div>
+      <div class="question-panel">
+        <div id="chapterTagDisplay" class="chapter-tag">Topic</div>
+        <div id="questionText" class="q-text">Loading question...</div>
+        <div id="optionsList"></div>
+        <div class="action-row">
+          <button id="prevQMobile" class="action-btn"><i class="fas fa-chevron-left"></i> Previous</button>
+          <button id="nextQMobile" class="action-btn">Next <i class="fas fa-chevron-right"></i></button>
+          <button id="markReviewMobile" class="action-btn warning-btn"><i class="fas fa-flag"></i> Mark</button>
+          <button id="hintBtnMobile" class="action-btn hint-btn"><i class="fas fa-lightbulb"></i> Hint</button>
+          <button id="clearMobile" class="action-btn"><i class="fas fa-eraser"></i> Clear</button>
+        </div>
+        <button id="saveAndNextMobile" class="btn-block primary-btn" style="margin-top:6px;"><i class="fas fa-save"></i> Save & Next</button>
+      </div>
+    </div>
+    <div class="card-modern">
+      <div class="card-header">📊 प्रश्न पैलेट और विश्लेषण</div>
+      <div id="paletteGrid" class="palette-grid"></div>
+      <div class="legend">
+        <span><span class="legend-color" style="background:#10b981;"></span> उत्तर दिया</span>
+        <span><span class="legend-color" style="background:#f59e0b;"></span> चिह्नित</span>
+        <span><span class="legend-color" style="background:#64748b;"></span> देखा गया</span>
+        <span><span class="legend-color" style="background:#ef4444;"></span> गलत (समीक्षा)</span>
+      </div>
+      <div class="analysis-box" id="livePerformanceBox">
+        <i class="fas fa-chart-line"></i> प्रयास: <span id="attemptCount">0</span>/40 | अनुत्तरित: <span id="unansweredCount">40</span> | <span id="trendMsg">—</span>
+      </div>
+      <div style="padding: 16px;">
+        <button id="finalSubmitTestBtn" class="btn-block" style="background: #dc2626;"><i class="fas fa-check-double"></i> परीक्षा सबमिट करें</button>
+        <button id="pauseSaveBtn" class="btn-block btn-outline" style="margin-top:8px;"><i class="fas fa-pause-circle"></i> प्रगति सहेजें</button>
+        <button id="fullScreenBtn" class="btn-block btn-outline" style="margin-top:8px;"><i class="fas fa-expand"></i> फोकस मोड</button>
+        <div class="flex-btns" style="margin-top:12px;">
+          <button id="quickNavBtn" class="action-btn"><i class="fas fa-random"></i> अनुत्तरित</button>
+          <button id="jumpMarkedBtn" class="action-btn"><i class="fas fa-flag"></i> चिह्नित</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="resultPanel" class="card-modern hidden"></div>
+</div>
+
+<div id="floatingNav">
+  <button id="floatPrevBtn"><i class="fas fa-chevron-left"></i></button>
+  <button id="floatNextBtn"><i class="fas fa-chevron-right"></i></button>
+</div>
+
+<script>
+  (function(){
+    "use strict";
+    const APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbzH1r2SCsbNBCO2ae-E0llDwWOHhKy0lnq-lTAoFNZt16Oy21rNMnYCbZTY_efxQ4Sn_w/exec';
+    const CURRENT_TEST_CODE = 'CUET_BIO06';
+    const CURRENT_TEST_NAME = 'CUET UG Biology Mock 6';
+    const TOTAL_QS = 40;
+    const MAX_ATTEMPT = 40;
+    
+    const QUESTIONS = [
+      { cat:"Molecular Genetics", text_en:"If the distance between two consecutive base pairs is 0.34 nm and the total number of base pairs of a DNA double helix in a typical mammalian cell is 6.6 × 10⁹ bp, then the approximate length of the DNA is:", text_hi:"यदि दो क्रमिक क्षार युग्मों के बीच की दूरी 0.34 nm है और एक विशिष्ट स्तनपायी कोशिका में DNA द्विगुणित हेलिक्स के क्षार युग्मों की कुल संख्या 6.6 × 10⁹ bp है, तो DNA की अनुमानित लंबाई क्या है?", opts_en:["2.0 meters","2.2 meters","2.5 meters","3.0 meters"], opts_hi:["2.0 मीटर","2.2 मीटर","2.5 मीटर","3.0 मीटर"], correct:1, correctAns:"2.2 meters", explanation_en:"Multiply 0.34 × 10⁻⁹ with the total base pairs.", explanation_hi:"0.34 × 10⁻⁹ को कुल क्षार युग्मों से गुणा करें।", hint_en:"Multiply 0.34 × 10⁻⁹ with the total base pairs.", hint_hi:"0.34 × 10⁻⁹ को कुल क्षार युग्मों से गुणा करें।" },
+      { cat:"Molecular Genetics", text_en:"Which of the following is correct regarding the 'Lac Operon' in the presence of Lactose?", text_hi:"लैक्टोज की उपस्थिति में 'लैक ओपेरॉन' के संबंध में निम्नलिखित में से कौन सा सही है?", opts_en:["Repressor binds to operator","RNA polymerase cannot bind to promoter","Inducer (Lactose) binds to repressor, making it inactive","Structural genes are not expressed"], opts_hi:["रिप्रेसर ऑपरेटर से बंधता है","RNA पॉलीमरेज़ प्रमोटर से नहीं बंध सकता","इंड्यूसर (लैक्टोज) रिप्रेसर से बंधता है, इसे निष्क्रिय करता है","संरचनात्मक जीन अभिव्यक्त नहीं होते"], correct:2, correctAns:"Inducer (Lactose) binds to repressor, making it inactive", explanation_en:"Inducer binds to the repressor protein to clear the path for RNA polymerase.", explanation_hi:"इंड्यूसर रिप्रेसर प्रोटीन से बंधता है और RNA पॉलीमरेज़ के लिए रास्ता साफ करता है।", hint_en:"Inducer binds to the repressor protein", hint_hi:"इंड्यूसर रिप्रेसर प्रोटीन से बंधता है" },
+      { cat:"Molecular Genetics", text_en:"The unequivocal proof that DNA is the genetic material came from the experiment of:", text_hi:"DNA आनुवंशिक सामग्री है, इसका अचूक प्रमाण किसके प्रयोग से आया?", opts_en:["Griffith","Avery, MacLeod, and McCarty","Hershey and Chase","Meselson and Stahl"], opts_hi:["ग्रिफिथ","एवरी, मैक्लियोड और मैक्कार्टी","हर्षे और चेज़","मेसेलसन और स्टाहल"], correct:2, correctAns:"Hershey and Chase", explanation_en:"They used T₂ bacteriophage and radioactive isotopes (³⁵S and ³²P).", explanation_hi:"उन्होंने T₂ बैक्टीरियोफेज और रेडियोधर्मी समस्थानिकों (³⁵S और ³²P) का उपयोग किया।", hint_en:"T₂ bacteriophage and radioactive isotopes", hint_hi:"T₂ बैक्टीरियोफेज और रेडियोधर्मी समस्थानिक" },
+      { cat:"Molecular Genetics", text_en:"Satellite DNA is important because it:", text_hi:"सैटेलाइट DNA महत्वपूर्ण है क्योंकि यह:", opts_en:["Codes for enzymes","Shows high degree of polymorphism and forms basis of DNA fingerprinting","Codes for proteins needed in cell cycle","Shows same polymorphism in all individuals"], opts_hi:["एंजाइमों के लिए कोड करता है","उच्च स्तर की बहुरूपता दिखाता है और DNA फिंगरप्रिंटिंग का आधार बनता है","कोशिका चक्र में आवश्यक प्रोटीनों के लिए कोड करता है","सभी व्यक्तियों में समान बहुरूपता दिखाता है"], correct:1, correctAns:"Shows high degree of polymorphism and forms basis of DNA fingerprinting", explanation_en:"These are non-coding sequences used in forensic science.", explanation_hi:"ये गैर-कोडिंग अनुक्रम हैं जो फोरेंसिक विज्ञान में उपयोग होते हैं।", hint_en:"Non-coding sequences used in forensic", hint_hi:"फोरेंसिक में उपयोग होने वाले गैर-कोडिंग अनुक्रम" },
+      { cat:"Plant & Human Reproduction", text_en:"In some plants, the thalamus also contributes to fruit formation. Such fruits are called:", text_hi:"कुछ पौधों में, थैलेमस भी फल के निर्माण में योगदान देता है। ऐसे फलों को कहा जाता है:", opts_en:["Parthenocarpic fruits","True fruits","False fruits (Pseudocarps)","Aggregate fruits"], opts_hi:["अनिषेकजनित फल","सत्य फल","असत्य फल (कूटफल)","पुंजफल"], correct:2, correctAns:"False fruits (Pseudocarps)", explanation_en:"Example: Apple, Strawberry, Cashew.", explanation_hi:"उदाहरण: सेब, स्ट्रॉबेरी, काजू।", hint_en:"Example: Apple, Strawberry", hint_hi:"उदाहरण: सेब, स्ट्रॉबेरी" },
+      { cat:"Plant & Human Reproduction", text_en:"What is the correct sequence of sperm cell development?", text_hi:"शुक्राणु कोशिका विकास का सही क्रम क्या है?", opts_en:["Spermatogonia → Spermatocyte → Spermatid → Spermatozoa","Spermatid → Spermatocyte → Spermatogonia → Spermatozoa","Spermatocyte → Spermatogonia → Spermatid → Spermatozoa","Spermatogonia → Spermatid → Spermatocyte → Spermatozoa"], opts_hi:["स्पर्मेटोगोनिया → स्पर्मेटोसाइट → स्पर्मेटिड → स्पर्मेटोजोआ","स्पर्मेटिड → स्पर्मेटोसाइट → स्पर्मेटोगोनिया → स्पर्मेटोजोआ","स्पर्मेटोसाइट → स्पर्मेटोगोनिया → स्पर्मेटिड → स्पर्मेटोजोआ","स्पर्मेटोगोनिया → स्पर्मेटिड → स्पर्मेटोसाइट → स्पर्मेटोजोआ"], correct:0, correctAns:"Spermatogonia → Spermatocyte → Spermatid → Spermatozoa", explanation_en:"Spermatogonia are the stem cells that undergo meiosis.", explanation_hi:"स्पर्मेटोगोनिया स्टेम कोशिकाएं हैं जो अर्धसूत्री विभाजन से गुजरती हैं।", hint_en:"Spermatogonia are stem cells", hint_hi:"स्पर्मेटोगोनिया स्टेम कोशिकाएं हैं" },
+      { cat:"Plant & Human Reproduction", text_en:"'Perisperm' is the persistent remnant of ______ in some seeds like Black pepper.", text_hi:"'पेरिस्पर्म' काली मिर्च जैसे कुछ बीजों में ______ का बचा हुआ अवशेष है।", opts_en:["Endosperm","Nucellus","Ovule wall","Scutellum"], opts_hi:["भ्रूणपोष","बीजांडकाय","बीजांड भित्ति","स्कुटेलम"], correct:1, correctAns:"Nucellus", explanation_en:"It is a diploid tissue, unlike the triploid endosperm.", explanation_hi:"यह एक द्विगुणित ऊतक है, त्रिगुणित भ्रूणपोष के विपरीत।", hint_en:"Diploid tissue", hint_hi:"द्विगुणित ऊतक" },
+      { cat:"Plant & Human Reproduction", text_en:"Which hormone level reach peak during the mid-cycle (around 14th day) of menstruation?", text_hi:"मासिक धर्म के मध्य-चक्र (लगभग 14वें दिन) के दौरान कौन से हार्मोन का स्तर चरम पर पहुंच जाता है?", opts_en:["Only LH","Only FSH","Both LH and FSH","Progesterone and Estrogen"], opts_hi:["केवल LH","केवल FSH","LH और FSH दोनों","प्रोजेस्टेरोन और एस्ट्रोजन"], correct:2, correctAns:"Both LH and FSH", explanation_en:"LH surge is more prominent, but FSH also peaks.", explanation_hi:"LH सर्ज अधिक प्रमुख है, लेकिन FSH भी चरम पर होता है।", hint_en:"LH surge is prominent, FSH also peaks", hint_hi:"LH सर्ज प्रमुख है, FSH भी चरम पर" },
+      { cat:"Evolution & Health", text_en:"The \"Big Bang Theory\" explains the origin of:", text_hi:"\"बिग बैंग थ्योरी\" किसकी उत्पत्ति की व्याख्या करती है?", opts_en:["Earth","Life","Universe","Mammals"], opts_hi:["पृथ्वी","जीवन","ब्रह्मांड","स्तनपायी"], correct:2, correctAns:"Universe", explanation_en:"It describes a singular huge explosion in physical terms.", explanation_hi:"यह भौतिक संदर्भ में एक विशाल विस्फोट का वर्णन करती है।", hint_en:"Singular huge explosion", hint_hi:"एक विशाल विस्फोट" },
+      { cat:"Evolution & Health", text_en:"Use of Vaccines and Immunisation programs have enabled us to completely eradicate which disease?", text_hi:"टीकों और टीकाकरण कार्यक्रमों के उपयोग ने हमें किस बीमारी को पूरी तरह से खत्म करने में सक्षम बनाया है?", opts_en:["Polio","Smallpox","Tetanus","Measles"], opts_hi:["पोलियो","चेचक (स्मॉलपॉक्स)","टिटनेस","खसरा"], correct:1, correctAns:"Smallpox", explanation_en:"Smallpox is the only human disease officially eradicated globally.", explanation_hi:"चेचक एकमात्र मानव रोग है जिसे आधिकारिक तौर पर वैश्विक रूप से समाप्त कर दिया गया है।", hint_en:"Only human disease eradicated globally", hint_hi:"वैश्विक रूप से समाप्त एकमात्र मानव रोग" },
+      { cat:"Evolution & Health", text_en:"'Ringworm' in humans is caused by:", text_hi:"मनुष्यों में 'दाद' (Ringworm) किसके कारण होता है?", opts_en:["Viruses","Bacteria","Fungi (e.g., Microsporum)","Nematodes"], opts_hi:["विषाणु","जीवाणु","कवक (जैसे, माइक्रोस्पोरम)","गोलकृमि"], correct:2, correctAns:"Fungi (e.g., Microsporum)", explanation_en:"It is a fungal infection, not caused by a worm.", explanation_hi:"यह एक कवक संक्रमण है, कृमि के कारण नहीं होता।", hint_en:"Fungal infection", hint_hi:"कवक संक्रमण" },
+      { cat:"Biotechnology", text_en:"The first transgenic cow, Rosie, produced milk that was enriched with:", text_hi:"पहली ट्रांसजेनिक गाय, रोजी, ने ऐसा दूध उत्पादित किया जो किससे समृद्ध था?", opts_en:["Human alpha-lactalbumin","Vitamin A","Human Insulin","Alpha-1-antitrypsin"], opts_hi:["मानव अल्फा-लैक्टलब्यूमिन","विटामिन A","मानव इंसुलिन","अल्फा-1-एंटीट्रिप्सिन"], correct:0, correctAns:"Human alpha-lactalbumin", explanation_en:"It made the milk more nutritionally balanced for human babies.", explanation_hi:"इसने दूध को मानव शिशुओं के लिए पोषण रूप से अधिक संतुलित बना दिया।", hint_en:"Nutritionally balanced milk for babies", hint_hi:"शिशुओं के लिए पोषणयुक्त दूध" },
+      { cat:"Biotechnology", text_en:"Stirred-tank bioreactors have been designed for:", text_hi:"स्टिर्ड-टैंक बायोरिएक्टर किसके लिए डिज़ाइन किए गए हैं?", opts_en:["Purification of product","Addition of preservatives to the product","Availability of oxygen throughout the process","Ensuring anaerobic conditions"], opts_hi:["उत्पाद का शुद्धिकरण","उत्पाद में परिरक्षक मिलाना","पूरी प्रक्रिया में ऑक्सीजन की उपलब्धता","अवायवीय स्थितियाँ सुनिश्चित करना"], correct:2, correctAns:"Availability of oxygen throughout the process", explanation_en:"The stirrer facilitates even mixing and oxygen bubbles.", explanation_hi:"स्टिरर समान मिश्रण और ऑक्सीजन बुलबुले की सुविधा देता है।", hint_en:"Even mixing and oxygen bubbles", hint_hi:"समान मिश्रण और ऑक्सीजन बुलबुले" },
+      { cat:"Biotechnology", text_en:"An enzyme that can cut DNA at a specific recognition sequence is:", text_hi:"एक एंजाइम जो एक विशिष्ट पहचान अनुक्रम पर DNA को काट सकता है:", opts_en:["Exonuclease","DNA Ligase","Restriction Endonuclease","DNA Polymerase"], opts_hi:["एक्सोन्यूक्लिएज","DNA लाइगेज","प्रतिबंध एंडोन्यूक्लिएज","DNA पॉलीमरेज़"], correct:2, correctAns:"Restriction Endonuclease", explanation_en:"Often called \"Molecular Scissors\".", explanation_hi:"अक्सर \"आणविक कैंची\" कहलाते हैं।", hint_en:"Molecular Scissors", hint_hi:"आणविक कैंची" },
+      { cat:"Ecology", text_en:"Statement I: Decomposition is faster if detritus is rich in Nitrogen. Statement II: Decomposition is slower if detritus is rich in Lignin and Chitin.", text_hi:"कथन I: यदि अपरद (detritus) नाइट्रोजन से भरपूर है तो अपघटन तेज होता है। कथन II: यदि अपरद लिग्निन और काइटिन से भरपूर है तो अपघटन धीमा होता है।", opts_en:["Both are correct","Both are incorrect","I is correct, II is incorrect","I is incorrect, II is correct"], opts_hi:["दोनों सही","दोनों गलत","I सही, II गलत","I गलत, II सही"], correct:0, correctAns:"Both are correct", explanation_en:"Chemical composition of detritus significantly affects the rate.", explanation_hi:"अपरद की रासायनिक संरचना दर को महत्वपूर्ण रूप से प्रभावित करती है।", hint_en:"Chemical composition affects rate", hint_hi:"रासायनिक संरचना दर को प्रभावित करती है" },
+      { cat:"Ecology", text_en:"Which of the following is an example of 'Commensalism'?", text_hi:"निम्नलिखित में से कौन सा 'सहभोजिता' (Commensalism) का उदाहरण है?", opts_en:["Lichens","Cuscuta on hedge plants","Orchid growing as an epiphyte on a mango branch","Fig tree and Wasp"], opts_hi:["लाइकेन","बच्चों के पौधों पर अमरबेल","आम की शाखा पर अधिपादप के रूप में उगने वाला ऑर्किड","अंजीर का पेड़ और ततैया"], correct:2, correctAns:"Orchid growing as an epiphyte on a mango branch", explanation_en:"One is benefited (Orchid), the other is unaffected (Mango).", explanation_hi:"एक को लाभ होता है (ऑर्किड), दूसरा अप्रभावित रहता है (आम)।", hint_en:"One benefited, one unaffected", hint_hi:"एक लाभान्वित, एक अप्रभावित" },
+      { cat:"Ecology", text_en:"The functional unit of Nature is:", text_hi:"प्रकृति की कार्यात्मक इकाई है:", opts_en:["Biome","Ecosystem","Community","Population"], opts_hi:["बायोम","पारिस्थितिकी तंत्र","समुदाय","जनसंख्या"], correct:1, correctAns:"Ecosystem", explanation_en:"It comprises both biotic and abiotic components interacting together.", explanation_hi:"यह जैविक और अजैविक घटकों से मिलकर बनता है जो एक साथ परस्पर क्रिया करते हैं।", hint_en:"Biotic and abiotic interaction", hint_hi:"जैविक और अजैविक परस्पर क्रिया" },
+      { cat:"Ecology", text_en:"Example of 'Ex-situ' conservation:", text_hi:"'एक्स-सीटू' संरक्षण का उदाहरण:", opts_en:["Biosphere Reserve","National Park","Sacred Grove","Cryopreservation / Zoo"], opts_hi:["बायोस्फीयर रिजर्व","राष्ट्रीय उद्यान","पवित्र उपवन","क्रायोप्रिजर्वेशन / चिड़ियाघर"], correct:3, correctAns:"Cryopreservation / Zoo", explanation_en:"Ex-situ means conservation outside the natural habitat.", explanation_hi:"एक्स-सीटू का अर्थ प्राकृतिक आवास के बाहर संरक्षण है।", hint_en:"Outside natural habitat", hint_hi:"प्राकृतिक आवास के बाहर" },
+      { cat:"Ecology", text_en:"'Ecological Sanctuaries' in India (Biodiversity Hotspot):", text_hi:"भारत में 'पारिस्थितिक अभयारण्य' (जैव विविधता हॉटस्पॉट):", opts_en:["Western Ghats","Deccan Plateau","Gangetic Plains","Thar Desert"], opts_hi:["पश्चिमी घाट","दक्कन का पठार","गंगा का मैदान","थार रेगिस्तान"], correct:0, correctAns:"Western Ghats", explanation_en:"Western Ghats is one of the mega biodiversity hotspots.", explanation_hi:"पश्चिमी घाट विशाल जैव विविधता हॉटस्पॉट में से एक है।", hint_en:"Mega biodiversity hotspot", hint_hi:"विशाल जैव विविधता हॉटस्पॉट" },
+      { cat:"Environmental Issues", text_en:"'Snow blindness' is caused by:", text_hi:"'हिम अंधता' किसके कारण होती है?", opts_en:["UV-A radiation","UV-B radiation","UV-C radiation","Infrared radiation"], opts_hi:["UV-A विकिरण","UV-B विकिरण","UV-C विकिरण","अवरक्त विकिरण"], correct:1, correctAns:"UV-B radiation", explanation_en:"High energy UV-B causes inflammation of cornea.", explanation_hi:"उच्च ऊर्जा UV-B कॉर्निया में सूजन का कारण बनती है।", hint_en:"Inflammation of cornea", hint_hi:"कॉर्निया की सूजन" },
+      { cat:"Human Health", text_en:"Match: Widal test is used for diagnosis of:", text_hi:"मिलान: वाइडल परीक्षण किसके निदान के लिए उपयोग किया जाता है?", opts_en:["Malaria","Typhoid","AIDS","Hepatitis"], opts_hi:["मलेरिया","टाइफाइड","एड्स","हेपेटाइटिस"], correct:1, correctAns:"Typhoid", explanation_en:"Widal test detects antibodies against Salmonella typhi.", explanation_hi:"वाइडल परीक्षण साल्मोनेला टाइफी के खिलाफ एंटीबॉडी का पता लगाता है।", hint_en:"Salmonella typhi", hint_hi:"साल्मोनेला टाइफी" },
+      { cat:"Biotechnology", text_en:"Enzyme used in PCR:", text_hi:"PCR में उपयोग किया जाने वाला एंजाइम:", opts_en:["DNA Polymerase I","Taq Polymerase","RNA Polymerase","Ligase"], opts_hi:["DNA पॉलीमरेज़ I","Taq पॉलीमरेज़","RNA पॉलीमरेज़","लाइगेज"], correct:1, correctAns:"Taq Polymerase", explanation_en:"It is thermostable, isolated from Thermus aquaticus.", explanation_hi:"यह थर्मोस्टेबल है, थर्मस एक्वाटिकस से पृथक किया गया है।", hint_en:"Thermostable", hint_hi:"थर्मोस्टेबल" },
+      { cat:"Genetics & Evolution", text_en:"Inbreeding depression is overcome by:", text_hi:"अंतःप्रजनन अवसाद को किसके द्वारा दूर किया जाता है?", opts_en:["Inbreeding","Out-crossing","Self-pollination","Apomixis"], opts_hi:["अंतःप्रजनन","आउट-क्रॉसिंग","स्व-परागण","अनिषेकजनन"], correct:1, correctAns:"Out-crossing", explanation_en:"Mating of unrelated individuals within the same breed.", explanation_hi:"एक ही नस्ल के भीतर असंबंधित व्यक्तियों का संगम।", hint_en:"Unrelated individuals same breed", hint_hi:"असंबंधित व्यक्ति समान नस्ल" },
+      { cat:"Plant Breeding", text_en:"Father of Green Revolution in India:", text_hi:"भारत में हरित क्रांति के जनक:", opts_en:["M.S. Swaminathan","Norman Borlaug","V. Kurien","B.P. Pal"], opts_hi:["एम.एस. स्वामीनाथन","नॉर्मन बोरलॉग","वी. कुरियन","बी.पी. पाल"], correct:0, correctAns:"M.S. Swaminathan", explanation_en:"He introduced high-yielding varieties of wheat in India.", explanation_hi:"उन्होंने भारत में गेहूं की उच्च उपज वाली किस्मों की शुरुआत की।", hint_en:"High-yielding wheat varieties", hint_hi:"उच्च उपज वाली गेहूं किस्में" },
+      { cat:"Animal Husbandry", text_en:"'MOET' is a method for:", text_hi:"'MOET' एक विधि है:", opts_en:["Disease control","Herd improvement in animals","Crop improvement","Water conservation"], opts_hi:["रोग नियंत्रण","पशुओं में झुंड सुधार","फसल सुधार","जल संरक्षण"], correct:1, correctAns:"Herd improvement in animals", explanation_en:"Multiple Ovulation Embryo Transfer Technology.", explanation_hi:"बहु अंडोत्सर्ग भ्रूण स्थानांतरण तकनीक।", hint_en:"Multiple Ovulation Embryo Transfer", hint_hi:"बहु अंडोत्सर्ग भ्रूण स्थानांतरण" },
+      { cat:"Human Health", text_en:"Part of the brain affected by Alcohol:", text_hi:"शराब से प्रभावित मस्तिष्क का भाग:", opts_en:["Cerebrum","Cerebellum","Medulla","Hypothalamus"], opts_hi:["प्रमस्तिष्क","अनुमस्तिष्क","मेडुला","हाइपोथैलेमस"], correct:1, correctAns:"Cerebellum", explanation_en:"Alcohol impairs coordination and balance controlled by cerebellum.", explanation_hi:"शराब अनुमस्तिष्क द्वारा नियंत्रित समन्वय और संतुलन को बिगाड़ती है।", hint_en:"Coordination and balance", hint_hi:"समन्वय और संतुलन" },
+      { cat:"Evolution", text_en:"Example of 'Analogous' structures:", text_hi:"'समवृत्ति' संरचनाओं का उदाहरण:", opts_en:["Forelimbs of human and bat","Wings of bird and butterfly","Thorns of Bougainvillea and tendrils of Cucurbita","Bones of forelimb in vertebrates"], opts_hi:["मानव और चमगादड़ के अग्रपाद","पक्षी और तितली के पंख","बोगनविलिया के कांटे और कुकरबिटा के टेंड्रिल","कशेरुकियों में अग्रपाद की हड्डियाँ"], correct:1, correctAns:"Wings of bird and butterfly", explanation_en:"Analogous structures have different origin but similar function.", explanation_hi:"समवृत्ति संरचनाओं का उद्गम भिन्न लेकिन कार्य समान होता है।", hint_en:"Different origin, similar function", hint_hi:"भिन्न उद्गम, समान कार्य" },
+      { cat:"Genetics & Evolution", text_en:"Genetic drift operates in:", text_hi:"आनुवंशिक विचलन कार्य करता है:", opts_en:["Large population","Small isolated populations","All populations","Only plant populations"], opts_hi:["बड़ी जनसंख्या","छोटी पृथक जनसंख्याएँ","सभी जनसंख्याएँ","केवल पादप जनसंख्या"], correct:1, correctAns:"Small isolated populations", explanation_en:"Random changes in allele frequency are more significant in small populations.", explanation_hi:"यादृच्छिक परिवर्तन छोटी जनसंख्या में अधिक महत्वपूर्ण होते हैं।", hint_en:"Random changes allele frequency", hint_hi:"यादृच्छिक युग्मविकल्पी आवृत्ति परिवर्तन" },
+      { cat:"Genetics & Evolution", text_en:"Turner’s syndrome genotype:", text_hi:"टर्नर सिंड्रोम का जीनोटाइप:", opts_en:["45 with XO","47 with XXY","47 with XXX","45 with XY"], opts_hi:["45 with XO","47 with XXY","47 with XXX","45 with XY"], correct:0, correctAns:"45 with XO", explanation_en:"Monosomy of sex chromosome, only one X.", explanation_hi:"लिंग गुणसूत्र का एकसूत्रता, केवल एक X.", hint_en:"Monosomy X", hint_hi:"एकसूत्रता X" },
+      { cat:"Genetics & Evolution", text_en:"Phenotypic ratio of Incomplete Dominance:", text_hi:"अपूर्ण प्रभाविता का फीनोटाइपिक अनुपात:", opts_en:["3:1","1:2:1","9:3:3:1","1:1"], opts_hi:["3:1","1:2:1","9:3:3:1","1:1"], correct:1, correctAns:"1:2:1", explanation_en:"Example: Snapdragon flower color (Red : Pink : White).", explanation_hi:"उदाहरण: स्नैपड्रैगन फूल का रंग (लाल : गुलाबी : सफेद)।", hint_en:"Snapdragon Red : Pink : White", hint_hi:"स्नैपड्रैगन लाल : गुलाबी : सफेद" },
+      { cat:"Genetics & Evolution", text_en:"Linkage was discovered by:", text_hi:"सहलग्नता की खोज किसने की?", opts_en:["Mendel","T.H. Morgan","Watson","Bateson"], opts_hi:["मेंडल","टी.एच. मॉर्गन","वॉटसन","बेटसन"], correct:1, correctAns:"T.H. Morgan", explanation_en:"His experiments on Drosophila melanogaster proved linkage.", explanation_hi:"ड्रोसोफिला मेलानोगैस्टर पर उनके प्रयोगों ने सहलग्नता को सिद्ध किया।", hint_en:"Drosophila melanogaster experiments", hint_hi:"ड्रोसोफिला मेलानोगैस्टर प्रयोग" },
+      { cat:"Human Health", text_en:"'Filariasis' vector:", text_hi:"'फाइलेरिया' का वाहक:", opts_en:["Anopheles mosquito","Aedes mosquito","Culex mosquito","Sandfly"], opts_hi:["एनोफिलीज मच्छर","एडीज मच्छर","क्यूलेक्स मच्छर","बालू मक्खी"], correct:2, correctAns:"Culex mosquito", explanation_en:"Wuchereria bancrofti is transmitted by Culex.", explanation_hi:"वुचेरेरिया बैनक्रॉफ्टी क्यूलेक्स द्वारा संचरित होती है।", hint_en:"Wuchereria bancrofti", hint_hi:"वुचेरेरिया बैनक्रॉफ्टी" },
+      { cat:"Ecology", text_en:"Main reservoir of Phosphorus:", text_hi:"फॉस्फोरस का मुख्य भंडार:", opts_en:["Atmosphere","Water","Rocks","Living organisms"], opts_hi:["वायुमंडल","जल","चट्टानें","सजीव"], correct:2, correctAns:"Rocks", explanation_en:"Phosphorus cycle is sedimentary, main reservoir is lithosphere.", explanation_hi:"फॉस्फोरस चक्र अवसादी है, मुख्य भंडार स्थलमंडल है।", hint_en:"Sedimentary cycle", hint_hi:"अवसादी चक्र" },
+      { cat:"Environmental Issues", text_en:"World Ozone Day:", text_hi:"विश्व ओजोन दिवस:", opts_en:["June 5","September 16","November 10","March 21"], opts_hi:["5 जून","16 सितंबर","10 नवंबर","21 मार्च"], correct:1, correctAns:"September 16", explanation_en:"Commemorates the signing of the Montreal Protocol.", explanation_hi:"मॉन्ट्रियल प्रोटोकॉल पर हस्ताक्षर की याद में।", hint_en:"Montreal Protocol signing", hint_hi:"मॉन्ट्रियल प्रोटोकॉल हस्ताक्षर" },
+      { cat:"Environmental Issues", text_en:"'Eutrophication' is often seen in:", text_hi:"'सुपोषण' अक्सर देखा जाता है:", opts_en:["Oceans","Freshwater lakes","Deserts","Glaciers"], opts_hi:["महासागर","मीठे पानी की झीलें","रेगिस्तान","ग्लेशियर"], correct:1, correctAns:"Freshwater lakes", explanation_en:"Nutrient enrichment leads to algal bloom and oxygen depletion.", explanation_hi:"पोषक तत्वों की वृद्धि से शैवाल प्रस्फुटन और ऑक्सीजन की कमी होती है।", hint_en:"Algal bloom, oxygen depletion", hint_hi:"शैवाल प्रस्फुटन, ऑक्सीजन की कमी" },
+      { cat:"Environmental Issues", text_en:"High concentration of DDT in birds causes:", text_hi:"पक्षियों में DDT की उच्च सांद्रता का कारण बनती है:", opts_en:["Thinning of eggshells","Increased fertility","Strengthening of bones","Improved vision"], opts_hi:["अंडे के छिलकों का पतला होना","प्रजनन क्षमता में वृद्धि","हड्डियों का मजबूत होना","दृष्टि में सुधार"], correct:0, correctAns:"Thinning of eggshells", explanation_en:"Biomagnification of DDT interferes with calcium metabolism.", explanation_hi:"DDT का जैव आवर्धन कैल्शियम उपापचय में हस्तक्षेप करता है।", hint_en:"Biomagnification, calcium metabolism", hint_hi:"जैव आवर्धन, कैल्शियम उपापचय" },
+      { cat:"Evolution", text_en:"'Allen’s Rule' is related to:", text_hi:"'एलन का नियम' किससे संबंधित है?", opts_en:["Body size and temperature","Mammals in colder climates having shorter ears/limbs","Pigmentation of skin","Gene frequency in population"], opts_hi:["शरीर का आकार और तापमान","ठंडी जलवायु में स्तनपायियों के छोटे कान/अंग","त्वचा का रंजकता","जनसंख्या में जीन आवृत्ति"], correct:1, correctAns:"Mammals in colder climates having shorter ears/limbs", explanation_en:"Reduces heat loss from extremities.", explanation_hi:"छोरों से ऊष्मा ह्रास को कम करता है।", hint_en:"Heat loss from extremities", hint_hi:"छोरों से ऊष्मा ह्रास" },
+      { cat:"Plant Physiology", text_en:"Primary CO₂ acceptor in C4 plants:", text_hi:"C4 पौधों में प्राथमिक CO₂ स्वीकर्ता:", opts_en:["RuBisCO","PEP (Phosphoenolpyruvate)","PGA","OAA"], opts_hi:["RuBisCO","PEP (फॉस्फोइनोलपाइरूवेट)","PGA","OAA"], correct:1, correctAns:"PEP (Phosphoenolpyruvate)", explanation_en:"PEP carboxylase fixes CO₂ in mesophyll cells.", explanation_hi:"PEP कार्बोक्सिलेज मीसोफिल कोशिकाओं में CO₂ स्थिरीकरण करता है।", hint_en:"PEP carboxylase in mesophyll", hint_hi:"मीसोफिल में PEP कार्बोक्सिलेज" },
+      { cat:"Human Welfare", text_en:"'Pollen tablets' are available in market for:", text_hi:"'पराग गोलियाँ' बाजार में किसके लिए उपलब्ध हैं?", opts_en:["Contraception","Supplementing food/Nutrition","Curing allergy","Inducing sleep"], opts_hi:["गर्भनिरोध","भोजन/पोषण का पूरक","एलर्जी का इलाज","नींद लाने के लिए"], correct:1, correctAns:"Supplementing food/Nutrition", explanation_en:"Pollen is rich in nutrients and used as health supplement.", explanation_hi:"पराग पोषक तत्वों से भरपूर होता है और स्वास्थ्य पूरक के रूप में उपयोग किया जाता है।", hint_en:"Nutrient rich health supplement", hint_hi:"पोषक तत्वों से भरपूर स्वास्थ्य पूरक" },
+      { cat:"Plant Reproduction", text_en:"Cleistogamous flowers are:", text_hi:"क्लिस्टोगैमस फूल होते हैं:", opts_en:["Always open and cross pollinated","Invariably autogamous (self-pollinated) / Never open","Pollinated by wind only","Pollinated by water only"], opts_hi:["हमेशा खुले और पर-परागित","निरपवाद रूप से स्व-परागित / कभी नहीं खुले","केवल वायु द्वारा परागित","केवल जल द्वारा परागित"], correct:1, correctAns:"Invariably autogamous (self-pollinated) / Never open", explanation_en:"Example: Viola, Commelina. They ensure seed set even in absence of pollinators.", explanation_hi:"उदाहरण: वायोला, कोमेलिना। ये परागणकर्ताओं की अनुपस्थिति में भी बीज निर्माण सुनिश्चित करते हैं।", hint_en:"Viola, Commelina; self-pollinated", hint_hi:"वायोला, कोमेलिना; स्व-परागित" }
+    ];
+
+    let appState = { userName: localStorage.getItem('cuet_bio_user') || '', answers: {}, markedSet: new Set(), visitedSet: new Set(), currentIdx: 0, timeLeft: 45 * 60, timerInterval: null, testActive: false, examSubmitted: false, reviewMode: false, currentLang: 'hi' };
+
+    function t(key, q) {
+      if (!q) return '';
+      if (appState.currentLang === 'hi' && q[key+'_hi']) return q[key+'_hi'];
+      return q[key+'_en'] || '';
+    }
+
+    function calculatePercentile(score) { const maxScore = TOTAL_QS * 5; const minScore = -MAX_ATTEMPT * 1; let normalized = (score - minScore) / (maxScore - minScore); normalized = Math.min(1, Math.max(0, normalized)); return (Math.pow(normalized, 0.85) * 100).toFixed(2); }
+    function formatTimeSec(sec){ let m = Math.floor(sec/60); let s = sec % 60; return `${m}m ${s}s`; }
+    function getPerformanceTag(score) { if (score >= 180) return "🧬 Biology Champion"; if (score >= 150) return "💪 Excellent"; if (score >= 100) return "⚡ Good Attempt"; return "📉 Need More Practice"; }
+    function speedAnalysis() { const attempted = Object.keys(appState.answers).length; const timeUsed = 2700 - appState.timeLeft; if (timeUsed <= 0) return "0 Q/min"; return (attempted / (timeUsed / 60)).toFixed(2) + " Q/min"; }
+    function estimateRank(percentile) { return Math.round((100 - parseFloat(percentile)) / 100 * 50000); }
+    function showLoading(msg) { document.getElementById('loadingMessage').innerText = msg; document.getElementById('loadingOverlay').classList.remove('hidden'); }
+    function hideLoading() { document.getElementById('loadingOverlay').classList.add('hidden'); }
+    function showToast(title, icon='success', timer=1800) { Swal.fire({ toast: true, position: 'top-end', icon, title, showConfirmButton: false, timer }); }
+    function updateAttemptStats() { const att = Object.keys(appState.answers).length; document.getElementById('attemptCount').innerText = att; document.getElementById('unansweredCount').innerText = TOTAL_QS - att; document.getElementById('attemptedCountBadge').innerText = att; document.getElementById('trendMsg').innerHTML = att > 30 ? "🔥 Fast Pace" : "⚡ Improving"; }
+    function persistLocal() { if (!appState.testActive || appState.reviewMode) return; const save = { answers: appState.answers, marked: Array.from(appState.markedSet), visited: Array.from(appState.visitedSet), currentIdx: appState.currentIdx, timeLeft: appState.timeLeft, userName: appState.userName, currentLang: appState.currentLang }; localStorage.setItem('cuet_bio_progress', JSON.stringify(save)); }
+    function saveResultToStorage(score, correct, wrong, accuracy) {
+      const results = JSON.parse(localStorage.getItem('cuet_bio_results') || '[]');
+      results.push({ testCode: CURRENT_TEST_CODE, testName: CURRENT_TEST_NAME, userName: appState.userName, score, correct, wrong, accuracy, date: new Date().toISOString(), timeUsed: formatTimeSec(2700 - appState.timeLeft) });
+      if (results.length > 20) results.shift();
+      localStorage.setItem('cuet_bio_results', JSON.stringify(results));
+    }
+    function loadSavedProgress() { const saved = localStorage.getItem('cuet_bio_progress'); if (saved) { try { const d = JSON.parse(saved); if (d.answers && Object.keys(d.answers).length) { appState.answers = d.answers; appState.markedSet = new Set(d.marked); appState.visitedSet = new Set(d.visited); appState.currentIdx = d.currentIdx; appState.timeLeft = d.timeLeft; appState.userName = d.userName || appState.userName; appState.currentLang = d.currentLang || 'hi'; document.getElementById('resumeSection').classList.remove('hidden'); } } catch(e){} } }
+    function startTimerUI() { if (appState.timerInterval) clearInterval(appState.timerInterval); appState.timerInterval = setInterval(() => { if (!appState.testActive || appState.reviewMode) return; if (appState.timeLeft <= 0) { clearInterval(appState.timerInterval); finishExamAuto(); } else { appState.timeLeft--; const mins = Math.floor(appState.timeLeft / 60); const secs = appState.timeLeft % 60; document.getElementById('liveTimer').innerText = `${mins}:${secs.toString().padStart(2,'0')}`; persistLocal(); } }, 1000); }
+    async function finishExamAuto() { if (appState.testActive && !appState.examSubmitted) await submitMockExam(); }
+    function renderPaletteGrid() { const grid = document.getElementById('paletteGrid'); grid.innerHTML = ''; for (let i=0; i<TOTAL_QS; i++) { const btn = document.createElement('div'); btn.className = 'pal-num'; btn.innerText = i+1; if (appState.answers[i] !== undefined) btn.classList.add('pal-answered'); else if (appState.markedSet.has(i)) btn.classList.add('pal-marked'); else if (appState.visitedSet.has(i)) btn.classList.add('pal-visited'); if (i === appState.currentIdx) btn.classList.add('pal-current'); if (appState.reviewMode && appState.answers[i] !== undefined && appState.answers[i] !== QUESTIONS[i].correct) btn.classList.add('pal-wrong-review'); btn.onclick = () => { appState.currentIdx = i; renderCurrentQuestion(); }; grid.appendChild(btn); } }
+    function renderCurrentQuestion() {
+      if ((!appState.testActive && !appState.reviewMode && !appState.examSubmitted)) return;
+      const q = QUESTIONS[appState.currentIdx];
+      appState.visitedSet.add(appState.currentIdx);
+      document.getElementById('currentQno').innerText = appState.currentIdx+1;
+      document.getElementById('questionText').innerHTML = t('text', q).replace(/\n/g, '<br>');
+      document.getElementById('sectionLabel').innerHTML = q.cat;
+      document.getElementById('chapterTagDisplay').innerHTML = `🧬 ${q.cat}`;
+      const optsDiv = document.getElementById('optionsList');
+      optsDiv.innerHTML = '';
+      const opts = t('opts', q);
+      if (Array.isArray(opts)) {
+        opts.forEach((opt, idx) => { let extraClass = ""; if (appState.reviewMode) { if (idx === q.correct) extraClass = "correct-opt"; if (appState.answers[appState.currentIdx] === idx && idx !== q.correct) extraClass = "wrong-opt"; } else { if (appState.answers[appState.currentIdx] === idx) extraClass = "active-opt"; } const optDiv = document.createElement('div'); optDiv.className = `option-item ${extraClass}`; optDiv.innerHTML = `<div class="opt-letter">${String.fromCharCode(65+idx)}</div><div style="flex:1">${opt}</div>`; if (!appState.reviewMode) { optDiv.onclick = () => { if (appState.testActive) { if (Object.keys(appState.answers).length >= MAX_ATTEMPT && appState.answers[appState.currentIdx] === undefined) { showToast(`⚠️ Maximum ${MAX_ATTEMPT} attempts reached!`, "warning"); return; } appState.answers[appState.currentIdx] = idx; renderCurrentQuestion(); updateAttemptStats(); showToast("✅ Answer Saved", "success", 600); persistLocal(); } }; } optsDiv.appendChild(optDiv); });
+      }
+      if (appState.reviewMode) { const expDiv = document.createElement("div"); expDiv.style.marginTop = "12px"; expDiv.style.padding = "12px"; expDiv.style.borderRadius = "16px"; expDiv.style.background = "#eef2ff"; if (document.body.classList.contains('dark')) expDiv.style.background = "#1e293b"; expDiv.innerHTML = `<strong>📘 Explanation:</strong><br>${t('explanation', q)}<br><button id="exitReviewBtn" class="btn-block" style="margin-top:12px;">🔙 Exit Review</button>`; optsDiv.appendChild(expDiv); document.getElementById('exitReviewBtn')?.addEventListener('click',()=>{ appState.reviewMode=false; document.getElementById('testPanel').classList.add('hidden'); document.getElementById('resultPanel').classList.remove('hidden'); }); } renderPaletteGrid(); updateAttemptStats(); if(!appState.reviewMode) persistLocal(); }
+    function navigateQuestion(delta) { let newIdx = appState.currentIdx + delta; if (newIdx >= 0 && newIdx < TOTAL_QS) { appState.currentIdx = newIdx; renderCurrentQuestion(); } else showToast(delta>0 ? "📌 Last Question" : "📌 First Question", "info"); }
+    function showHint() { if(appState.reviewMode) return; const q = QUESTIONS[appState.currentIdx]; Swal.fire({ title: '💡 Smart Hint', html: `<div style="text-align:left;"><p><strong>Q${appState.currentIdx+1}:</strong> ${t('text', q)}</p><p>🔍 ${t('hint', q) || 'Think conceptually'}</p><p>📚 ${q.cat}</p></div>`, icon: 'info' }); }
+    function jumpToUnanswered() { for (let i=0;i<TOTAL_QS;i++) if (appState.answers[i]===undefined) { appState.currentIdx=i; renderCurrentQuestion(); showToast(`🎯 Q ${i+1}`,"info"); return; } showToast("🎉 All Attempted!","success"); }
+    function jumpToMarked() { let arr=Array.from(appState.markedSet); if(!arr.length){ showToast("⚠️ No marked questions","info"); return; } let next=arr.find(idx=>idx>appState.currentIdx)??arr[0]; appState.currentIdx=next; renderCurrentQuestion(); showToast(`🏷️ Marked Q${next+1}`,"info"); }
+    async function submitScoreToBackend(score, correct, wrong, accuracy) { try { await fetch(APPS_SCRIPT_URL, { method:'POST', mode:'no-cors', headers:{'Content-Type':'application/json'}, body:JSON.stringify({ name:appState.userName, score, correct, wrong, accuracy, testMode:'CUET_BIO_HARD_MOCK6', testCode: CURRENT_TEST_CODE, testName: CURRENT_TEST_NAME, totalQuestions:TOTAL_QS, difficulty:'Hard', section:'Biology' }) }); } catch(e){} }
+    async function submitMockExam() { if(!appState.testActive) return; showLoading("🧠 Evaluating..."); appState.testActive=false; appState.examSubmitted=true; clearInterval(appState.timerInterval); let correct=0,wrong=0; for(let i=0;i<TOTAL_QS;i++){ const ans=appState.answers[i]; if(ans!==undefined) { ans===QUESTIONS[i].correct ? correct++ : wrong++; } } const score=correct*5 - wrong*1; const accuracy=correct+wrong===0?0:((correct/(correct+wrong))*100).toFixed(1); await submitScoreToBackend(score,correct,wrong,accuracy); saveResultToStorage(score, correct, wrong, accuracy); localStorage.removeItem('cuet_bio_progress'); hideLoading(); showResultScreen(score,correct,wrong,accuracy); }
+    function showResultScreen(score,correct,wrong,acc) { document.getElementById('testPanel').classList.add('hidden'); const resDiv=document.getElementById('resultPanel'); resDiv.classList.remove('hidden'); const percentile = calculatePercentile(score); const perfTag = getPerformanceTag(score); const timeUsedSec = 2700 - appState.timeLeft; const speed = speedAnalysis(); const rankEst = estimateRank(percentile); resDiv.innerHTML=`<div class="card-header">🧬 Biology Scorecard (Mock 6)</div><div style="padding:24px; text-align:center;"><div style="display:grid; grid-template-columns:1fr 1fr; gap:20px;"><div><h3>🏆 Score</h3><span class="result-highlight">${score}</span></div><div><h3>✅ Correct</h3><span style="color:#10b981; font-size:1.8rem;">${correct}</span></div><div><h3>❌ Wrong</h3><span style="color:#ef4444; font-size:1.8rem;">${wrong}</span></div><div><h3>🎯 Accuracy</h3><span style="font-size:1.8rem;">${acc}%</span></div><div><h3>📊 Percentile</h3><span style="font-size:1.8rem; color:#0ea5e9;">${percentile}%</span></div><div><h3>📈 Est. Rank</h3><span style="font-size:1.2rem;">#${rankEst}</span></div><div><h3>⏱️ Time Used</h3><span>${formatTimeSec(timeUsedSec)}</span></div><div><h3>⚡ Speed</h3><span>${speed}</span></div></div><h3 style="margin-top:12px;">${perfTag}</h3><div class="action-row" style="margin-top:24px;"><button id="pdfReportBtn" class="action-btn primary-btn">📄 PDF Report</button><button id="sectionalAnalysisBtn" class="action-btn" style="background:#1e3a8a;color:white;">📊 Sectional</button><button id="exportFullCsvBtn" class="action-btn">📎 Full CSV</button><button id="exportWrongCsvBtn" class="action-btn">⚠️ Wrong CSV</button><button id="leaderboardResultBtn" class="action-btn" style="background:#d97706;color:white;">🏆 Leaderboard</button><button id="reviewTestBtn" class="action-btn" style="background:#0ea5e9;color:white;">🔍 Review Answers</button><button id="newTestBtn" class="action-btn">🔄 New Test</button><button id="prevResultsBtn" class="action-btn" style="background:#6366f1;color:white;">📋 My Results</button></div></div>`; 
+      document.getElementById('pdfReportBtn').onclick = () => { const { jsPDF } = window.jspdf; const doc = new jsPDF(); doc.setFontSize(16); doc.text("CUET Biology Report (Mock 6)", 20, 20); doc.setFontSize(12); doc.text(`Name: ${appState.userName}`, 20, 35); doc.text(`Score: ${score}`, 20, 45); doc.text(`Percentile: ${percentile}%`, 20, 55); doc.save(`CUET_Bio6_Report_${appState.userName}.pdf`); };
+      document.getElementById('sectionalAnalysisBtn').onclick=()=>{ let cats={}; for(let i=0;i<TOTAL_QS;i++){ let c=QUESTIONS[i].cat; if(!cats[c]) cats[c]={c:0,w:0,u:0}; let a=appState.answers[i]; if(a!==undefined) a===QUESTIONS[i].correct?cats[c].c++:cats[c].w++; else cats[c].u++; } let html='<h3>Sectional Analysis</h3>'; for(let k in cats){ html+=`<div><strong>${k}</strong> ✅${cats[k].c} ❌${cats[k].w} ⚪${cats[k].u}</div>`; } Swal.fire({title:'Biology Sectional',html:`${html}<button id="closeSecBtn" class="btn-block">Close</button>`,showConfirmButton:false,didRender:()=>document.getElementById('closeSecBtn')?.addEventListener('click',()=>Swal.close())}); };
+      document.getElementById('exportFullCsvBtn').onclick=()=>exportCSV(false); document.getElementById('exportWrongCsvBtn').onclick=()=>exportCSV(true); document.getElementById('leaderboardResultBtn').onclick=()=>renderLeaderboardModal(); document.getElementById('reviewTestBtn').onclick = () => { appState.reviewMode = true; appState.testActive = false; document.getElementById('resultPanel').classList.add('hidden'); document.getElementById('testPanel').classList.remove('hidden'); renderCurrentQuestion(); }; document.getElementById('newTestBtn').onclick=()=>window.location.reload(); document.getElementById('prevResultsBtn').onclick=()=>showPreviousResults(); }
+    function showPreviousResults() {
+      const results = JSON.parse(localStorage.getItem('cuet_bio_results') || '[]');
+      if (results.length === 0) { Swal.fire('No Results', 'Complete a test to see history.', 'info'); return; }
+      let html = '<div style="max-height:400px; overflow-y:auto;"><table style="width:100%; font-size:0.8rem;"><tr><th>Date</th><th>Score</th><th>Accuracy</th></tr>';
+      results.reverse().forEach(r => { html += `<tr><td>${new Date(r.date).toLocaleDateString()}</td><td>${r.score}</td><td>${r.accuracy}%</td></tr>`; });
+      html += '</table></div><button id="closeResBtn" class="btn-block" style="margin-top:10px;">Close</button>';
+      Swal.fire({ title: `📋 Previous Results (${CURRENT_TEST_CODE})`, html, showConfirmButton: false, didRender: () => document.getElementById('closeResBtn').addEventListener('click', () => Swal.close()) });
+    }
+    function exportCSV(onlyWrong=false) { let rows=[["Q#","Question","Your Answer","Correct","Status","Topic"]]; for(let i=0;i<TOTAL_QS;i++){ const q=QUESTIONS[i]; let ua=appState.answers[i]; let uaText=ua!==undefined ? (Array.isArray(t('opts',q)) ? t('opts',q)[ua] : "NA") : "NA"; let status=ua===undefined?"Unattempted":ua===q.correct?"Correct":"Wrong"; if(onlyWrong && status!=="Wrong") continue; rows.push([i+1, t('text',q).replace(/\n/g,' '), uaText, q.correctAns, status, q.cat]); } let csv=rows.map(r=>r.map(c=>`"${String(c).replace(/"/g,'""')}"`).join(',')).join('\n'); const blob=new Blob(["\uFEFF"+csv],{type:'text/csv'}); const a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download=onlyWrong?`wrong_cuet_bio6_${appState.userName}.csv`:`full_cuet_bio6_${appState.userName}.csv`; a.click(); URL.revokeObjectURL(a.href); }
+    async function fetchLeaderboard() { try { showLoading("Leaderboard..."); const res=await fetch(`${APPS_SCRIPT_URL}?action=leaderboard&testCode=${CURRENT_TEST_CODE}`); const data=await res.json(); hideLoading(); return Array.isArray(data)?data:[]; } catch(e){ hideLoading(); return []; } }
+    async function renderLeaderboardModal() { let data=await fetchLeaderboard(); if(!data.length) data=[{name:"Bio Champ",score:200},{name:"CUET Aspirant",score:180}]; data.sort((a,b)=>b.score-a.score); let top50 = data.slice(0,50); let html=`<div><h3>🏆 Biology Leaderboard (Mock 6)</h3><div style="max-height:400px; overflow-y:auto;"><table style="width:100%; border-collapse:collapse;"><tr><th>Rank</th><th>Name</th><th>Score</th></tr>`; top50.forEach((e,i)=>html+=`<tr><td>${i+1}</td><td>${e.name||"Anonymous"}</td><td>${e.score}</td></tr>`); html+=`</table></div><button id="closeLBGlobal" class="btn-block" style="margin-top:12px;">Close</button></div>`; Swal.fire({title:'',html,showConfirmButton:false,didRender:()=>document.getElementById('closeLBGlobal')?.addEventListener('click',()=>Swal.close())}); }
+    function init() {
+      document.getElementById('darkModeToggle').onclick=()=>{ document.body.classList.toggle('dark'); document.getElementById('darkModeToggle').innerHTML=document.body.classList.contains('dark')?'<i class="fas fa-sun"></i>':'<i class="fas fa-moon"></i>'; };
+      document.getElementById('langHiBtn').onclick=()=>{ appState.currentLang='hi'; document.getElementById('langHiBtn').classList.add('active-lang'); document.getElementById('langEnBtn').classList.remove('active-lang'); if(appState.testActive || appState.reviewMode) renderCurrentQuestion(); };
+      document.getElementById('langEnBtn').onclick=()=>{ appState.currentLang='en'; document.getElementById('langEnBtn').classList.add('active-lang'); document.getElementById('langHiBtn').classList.remove('active-lang'); if(appState.testActive || appState.reviewMode) renderCurrentQuestion(); };
+      let startX = 0; let swipeThreshold = 50; document.addEventListener('touchstart', e => { startX = e.touches[0].clientX; }); document.addEventListener('touchend', e => { if (!appState.testActive || appState.reviewMode) return; let dx = e.changedTouches[0].clientX - startX; if (Math.abs(dx) > swipeThreshold) { if (dx > 0) navigateQuestion(-1); else navigateQuestion(1); } });
+      document.getElementById('proceedToInstBtn').onclick=()=>{ const name=document.getElementById('candidateNameField').value.trim(); if(!name){ showToast("⚠️ Please enter name/roll no.","warning"); return; } appState.userName=name; localStorage.setItem('cuet_bio_user',name); document.getElementById('headerNameDisplay').innerHTML=`<i class="fas fa-user"></i> ${name.substring(0,15)}`; document.getElementById('welcomePanel').classList.add('hidden'); document.getElementById('instructionsPanel').classList.remove('hidden'); };
+      document.getElementById('confirmStartExam').onclick=()=>{ appState.testActive=true; appState.examSubmitted=false; appState.reviewMode=false; appState.answers={}; appState.markedSet.clear(); appState.visitedSet.clear(); appState.currentIdx=0; appState.timeLeft=45*60; localStorage.removeItem('cuet_bio_progress'); document.getElementById('welcomePanel').classList.add('hidden'); document.getElementById('instructionsPanel').classList.add('hidden'); document.getElementById('testPanel').classList.remove('hidden'); startTimerUI(); renderCurrentQuestion(); updateAttemptStats(); };
+      document.getElementById('backToWelcomeBtn').onclick=()=>{ document.getElementById('welcomePanel').classList.remove('hidden'); document.getElementById('instructionsPanel').classList.add('hidden'); };
+      document.getElementById('prevQMobile').onclick=()=>navigateQuestion(-1); document.getElementById('nextQMobile').onclick=()=>navigateQuestion(1); document.getElementById('markReviewMobile').onclick=()=>{ if(appState.testActive && !appState.reviewMode){ appState.markedSet.has(appState.currentIdx)?appState.markedSet.delete(appState.currentIdx):appState.markedSet.add(appState.currentIdx); renderPaletteGrid(); } }; document.getElementById('hintBtnMobile').onclick=()=>showHint(); document.getElementById('clearMobile').onclick=()=>{ if(appState.testActive && !appState.reviewMode){ delete appState.answers[appState.currentIdx]; renderCurrentQuestion(); updateAttemptStats(); } }; document.getElementById('saveAndNextMobile').onclick=()=>{ if(appState.answers[appState.currentIdx]!==undefined) navigateQuestion(1); else showToast("⚠️ Please select an option","error"); }; document.getElementById('finalSubmitTestBtn').onclick=()=>{ if(appState.testActive) Swal.fire({ title:"Submit Exam?", text:"You cannot edit after submission.", icon:"question", showCancelButton:true }).then(r=>{ if(r.isConfirmed) submitMockExam(); }); }; document.getElementById('pauseSaveBtn').onclick=()=>{ persistLocal(); showToast("💾 Progress Saved","success"); }; document.getElementById('fullScreenBtn').onclick=()=>{ if(!document.fullscreenElement) document.documentElement.requestFullscreen(); else document.exitFullscreen(); }; document.getElementById('quickNavBtn').onclick=()=>jumpToUnanswered(); document.getElementById('jumpMarkedBtn').onclick=()=>jumpToMarked(); document.getElementById('viewLiveLeaderboardBtn').onclick=()=>renderLeaderboardModal(); document.getElementById('resumeMockBtn').onclick=()=>{ const saved=localStorage.getItem('cuet_bio_progress'); if(saved){ const d=JSON.parse(saved); appState.answers=d.answers; appState.markedSet=new Set(d.marked); appState.visitedSet=new Set(d.visited); appState.currentIdx=d.currentIdx; appState.timeLeft=d.timeLeft; appState.userName=d.userName; appState.currentLang=d.currentLang||'hi'; appState.testActive=true; appState.reviewMode=false; document.getElementById('headerNameDisplay').innerHTML=`<i class="fas fa-user"></i> ${appState.userName.substring(0,15)}`; document.getElementById('welcomePanel').classList.add('hidden'); document.getElementById('testPanel').classList.remove('hidden'); renderCurrentQuestion(); startTimerUI(); updateAttemptStats(); } else showToast("⚠️ No saved progress","error"); }; document.getElementById('quickStatsBtn').onclick = () => showPreviousResults(); document.getElementById('floatPrevBtn').onclick=()=>navigateQuestion(-1); document.getElementById('floatNextBtn').onclick=()=>navigateQuestion(1);
+      document.getElementById('supportUpiLink').onclick = (e) => {
+        e.preventDefault();
+        const upiId = 'testmaster@nyes';
+        const payeeName = 'TestMaster';
+        const transactionNote = 'Support%20CUET%20Mock%20Tests';
+        const intentUri = `intent://pay?pa=${upiId}&pn=${payeeName}&tn=${transactionNote}&am=0&cu=INR#Intent;scheme=upi;package=com.google.android.apps.nbu.paisa.user;end`;
+        window.location.href = intentUri;
+      };
+      loadSavedProgress(); if(appState.userName){ document.getElementById('headerNameDisplay').innerHTML=`<i class="fas fa-user"></i> ${appState.userName.substring(0,15)}`; document.getElementById('candidateNameField').value=appState.userName; }
+    }
+    init();
+  })();
+</script>
+</body>
+</html>
